@@ -100,10 +100,10 @@ older parent can appear above newer children. Direct children of the current
 root have no connector, and the current root itself is not a row.
 
 Old work is cleared automatically based on the last update time. `Done` tasks
-are kept only if last updated within the last 3 hours. Every other status
-(`Error`, `Interrupted`, `Running`, `Waiting`, `Idle`, `Unknown`) is dropped once
-its last update is more than 96 hours old, so tasks from a weekend do not
-linger. A hidden task is still shown as an ancestor when a visible descendant
+are kept only if last updated within the last 3 hours, and `Error` tasks within
+24 hours. Every other status (`Interrupted`, `Running`, `Waiting`, `Idle`,
+`Unknown`) is dropped once its last update is more than 96 hours old, so tasks
+from a weekend do not linger. A hidden task is still shown as an ancestor when a visible descendant
 needs it to keep the tree connected. When the current root has more than 15
 visible tasks, the oldest non-active tasks are hidden until the count drops to
 15; Running/Waiting tasks are kept first.

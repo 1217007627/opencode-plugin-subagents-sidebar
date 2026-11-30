@@ -102,7 +102,7 @@ test("sibling order follows creation time and stays fixed when tasks update", ()
   expect(ids()).toEqual(["newer", "older"])
 })
 
-test("keeps Done for 3 hours and other statuses for 96 hours", () => {
+test("keeps Done 3h, Error 24h, and other statuses 96h", () => {
   const hour = 60 * 60 * 1_000
   const now = new Date(2030, 5, 15, 12, 0, 0).getTime()
   const at = (id: string, created: number, updated: number, extra = {}) => ({
@@ -122,11 +122,11 @@ test("keeps Done for 3 hours and other statuses for 96 hours", () => {
         parentID: "root",
         outcome: "succeeded" as const,
       }),
-      at("error-95h", now - 95 * hour, now - 95 * hour, {
+      at("error-23h", now - 23 * hour, now - 23 * hour, {
         parentID: "root",
         outcome: "failed" as const,
       }),
-      at("error-97h", now - 97 * hour, now - 97 * hour, {
+      at("error-25h", now - 25 * hour, now - 25 * hour, {
         parentID: "root",
         outcome: "failed" as const,
       }),
@@ -147,8 +147,8 @@ test("keeps Done for 3 hours and other statuses for 96 hours", () => {
     new Map<string, LiveStatus>([
       ["done-1h", "idle"],
       ["done-4h", "idle"],
-      ["error-95h", "idle"],
-      ["error-97h", "idle"],
+      ["error-23h", "idle"],
+      ["error-25h", "idle"],
       ["running-95h", "running"],
       ["running-97h", "running"],
       ["old-parent", "idle"],
@@ -157,10 +157,10 @@ test("keeps Done for 3 hours and other statuses for 96 hours", () => {
     now,
   )
   expect(rows.map((r) => r.id)).toEqual([
+    "error-23h",
     "done-1h",
     "old-parent",
     "fresh-child",
-    "error-95h",
     "running-95h",
   ])
   expect(rows.find((r) => r.id === "old-parent")?.active).toBe(false)
